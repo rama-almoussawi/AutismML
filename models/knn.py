@@ -1,9 +1,8 @@
 
 import pandas as pd
 import matplotlib.pyplot as plt
-
+from sklearn.metrics import accuracy_score, confusion_matrix, ConfusionMatrixDisplay, classification_report
 from sklearn.neighbors import KNeighborsClassifier
-from sklearn.metrics import accuracy_score
 from sklearn.preprocessing import StandardScaler
 
 # Load the training and testing data
@@ -66,3 +65,27 @@ plt.ylabel('Accuracy')
 plt.title('KNN - Accuracy vs. k')
 
 plt.show()
+
+# Calculate Confusion Matrix
+cm = confusion_matrix(y_test, y_pred)
+
+print("Confusion Matrix:")
+print(cm)
+
+# Display Confusion Matrix
+display = ConfusionMatrixDisplay(
+    confusion_matrix=cm,
+    display_labels=["No Traits", "Traits"]
+)
+
+display.plot()
+plt.title("KNN - Confusion Matrix")
+plt.show()
+
+# Classification Report
+print("Classification Report:")
+print(classification_report(
+    y_test,
+    y_pred,
+    target_names=["No Traits", "Traits"]
+))

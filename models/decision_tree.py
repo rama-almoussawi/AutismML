@@ -1,7 +1,8 @@
 # Required Modules
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, confusion_matrix, ConfusionMatrixDisplay, classification_report
+import matplotlib.pyplot as plt
 
 # Load the training and testing data
 X_train = pd.read_csv("models/X_train.csv")
@@ -23,3 +24,27 @@ y_pred = Classifier.predict(X_test)
 accuracy = accuracy_score(y_test, y_pred)
 
 print("Accuracy score: {}%".format(round(accuracy * 100, 2)))
+
+# Calculate Confusion Matrix
+cm = confusion_matrix(y_test, y_pred)
+
+print("Confusion Matrix:")
+print(cm)
+
+# Display Confusion Matrix
+display = ConfusionMatrixDisplay(
+    confusion_matrix=cm,
+    display_labels=["No Traits", "Traits"]
+)
+
+display.plot()
+plt.title("Decision Tree - Confusion Matrix")
+plt.show()
+
+# Classification Report
+print("Classification Report:")
+print(classification_report(
+    y_test,
+    y_pred,
+    target_names=["No Traits", "Traits"]
+))
